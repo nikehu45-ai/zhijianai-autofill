@@ -8,6 +8,7 @@
 | --- | --- |
 | [今日校招](https://zhijianai.site/) | 查看今日新开和即将截止的机会，按关键词、类型和届别筛选 |
 | [插件安装指南](https://zhijianai.site/extension) · [官网 ZIP 安装包](https://zhijianai.site/zhijian-extension.zip) | 按图文步骤安装，或直接下载官网版本 |
+| [GitHub Releases](https://github.com/nikehu45-ai/zhijianai-autofill/releases) | 下载带版本号的插件安装包 |
 | [下载 GitHub 源码 ZIP](https://github.com/nikehu45-ai/zhijianai-autofill/archive/refs/heads/main.zip) | 从本仓库获取源码，解压后加载 `extension/` |
 | [登录](https://zhijianai.site/login) · [注册](https://zhijianai.site/register) · [简历工作台](https://zhijianai.site/extension#resume) | 创建简历、加载示例简历和同步资料 |
 | [观看网申填表示例视频](https://achenai.com/videos/zjian-demo.mp4) · [阿晨的产品页](https://achenai.com/work/) | 查看从筛岗位到填写表单的演示 |
@@ -17,6 +18,8 @@
 1. 打开 [职简 AI 今日校招](https://zhijianai.site/)，查看「今日新开」和「3 天内截止」。
 2. 按企业、岗位关键词、届别或招聘类型缩小范围，展开岗位查看详情。
 3. 从岗位的投递入口进入企业招聘网站。按招聘方页面的要求登录并进入申请表单。
+
+[![今日校招页面的今日新开、截止提示、岗位筛选和企业投递入口](docs/today-campus-jobs.webp)](https://zhijianai.site/)
 
 ## 安装与使用
 
@@ -29,6 +32,8 @@
 ## 填表效果
 
 扩展会识别常见标签和表单控件，并在写入后回读校验。仓库包含北森、大易、Moka、通用表单和 iframe 的模拟页面，可用于验证字段映射。真实招聘页面会随企业和平台更新，填写结果以当前页面为准。
+
+![示例简历成功填充姓名、学校等七个字段，右侧面板显示已填、跳过和失败数量](docs/autofill-result.webp)
 
 [观看短视频演示](https://achenai.com/videos/zjian-demo.mp4)
 
