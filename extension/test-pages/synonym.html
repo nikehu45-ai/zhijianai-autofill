@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>同义词枚举 + 异步加载下拉</title>
+<style>
+body { font-family: -apple-system, sans-serif; padding: 24px; }
+.form-item { margin-bottom: 16px; }
+label { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <div class="form-item">
+    <label>姓名</label>
+    <input id="name" type="text">
+  </div>
+  <div class="form-item">
+    <label>最高学历</label>
+    <select id="degree">
+      <option value="">请选择</option>
+      <option value="1">大学本科</option>
+      <option value="2">硕士研究生</option>
+      <option value="3">博士研究生</option>
+    </select>
+  </div>
+  <div class="form-item">
+    <label>政治面貌</label>
+    <select id="politics"><option value="">请选择</option></select>
+  </div>
+  <div class="form-item">
+    <label>性别</label>
+    <label><input type="radio" name="gender" value="m"> 男性</label>
+    <label><input type="radio" name="gender" value="f"> 女性</label>
+  </div>
+  <script>
+    // 模拟异步加载的政治面貌选项(部分 ATS 从接口拉取字典,选项晚于页面渲染)
+    setTimeout(function () {
+      var sel = document.getElementById('politics');
+      sel.innerHTML = '<option value="">请选择</option>' +
+        '<option value="1">中共党员</option>' +
+        '<option value="2">共青团员</option>' +
+        '<option value="3">群众</option>';
+    }, 300);
+  </script>
+</body>
+</html>

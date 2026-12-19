@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>大易风格测试表单</title>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #eef1f5; margin: 0; padding: 24px; }
+    .page { max-width: 620px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 6px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 24px; }
+    .form-item { margin-bottom: 18px; }
+    .form-item label { display: block; font-size: 14px; color: #333; margin-bottom: 6px; }
+    .form-item label .req { color: #e54d42; margin-right: 4px; }
+    .form-item input[type="text"], .form-item input[type="email"], .form-item input[type="tel"],
+    .form-item input[type="month"], .form-item select, .form-item textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #d5d9e0; border-radius: 4px; font-size: 14px;
+      font-family: inherit; background: #fff;
+    }
+    .form-item input:focus, .form-item select:focus, .form-item textarea:focus { border-color: #3a7afe; outline: none; }
+    .radios { display: flex; gap: 20px; }
+    .radios label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: normal; }
+    .check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #666; }
+    .check input { width: auto; }
+    .btn { background: #3a7afe; color: #fff; border: none; border-radius: 4px; padding: 10px 32px; font-size: 14px; cursor: pointer; }
+    .footer { margin-top: 20px; text-align: center; color: #bbb; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>2027 届校园招聘应聘登记表</h1>
+    <div class="sub">大易风格 · 原生控件 + label[for] 测试页</div>
+    <form id="dajeeForm">
+      <div class="form-item">
+        <label for="name"><span class="req">*</span>姓名</label>
+        <input id="name" type="text" placeholder="请输入姓名" />
+      </div>
+      <div class="form-item">
+        <label>性别</label>
+        <div class="radios">
+          <label><input type="radio" name="sex" value="male" />男</label>
+          <label><input type="radio" name="sex" value="female" />女</label>
+        </div>
+      </div>
+      <div class="form-item">
+        <label for="birth">出生年月</label>
+        <input id="birth" type="text" placeholder="如 2003-05" />
+      </div>
+      <div class="form-item">
+        <label for="phone"><span class="req">*</span>手机号</label>
+        <input id="phone" type="tel" placeholder="请输入手机号" />
+      </div>
+      <div class="form-item">
+        <label>手机号(+86)</label>
+        <div style="display: flex; gap: 8px;">
+          <select id="phone-code" style="width: 90px; flex-shrink: 0;">
+            <option>+852</option><option>+86</option><option>+1</option>
+          </select>
+          <input id="phone2" type="tel" placeholder="请输入手机号" />
+        </div>
+      </div>
+      <div class="form-item">
+        <label for="mail">邮箱</label>
+        <input id="mail" type="email" placeholder="请输入邮箱" />
+      </div>
+      <div class="form-item">
+        <label for="hometown">籍贯</label>
+        <input id="hometown" type="text" placeholder="请输入籍贯" />
+      </div>
+      <div class="form-item">
+        <label for="school">毕业院校</label>
+        <input id="school" type="text" placeholder="请输入毕业院校" />
+      </div>
+      <div class="form-item">
+        <label for="major">专业</label>
+        <input id="major" type="text" placeholder="请输入所学专业" />
+      </div>
+      <div class="form-item">
+        <label for="degree">最高学历</label>
+        <select id="degree">
+          <option value="">请选择</option>
+          <option value="博士">博士</option>
+          <option value="硕士">硕士</option>
+          <option value="本科">本科</option>
+          <option value="大专">大专</option>
+          <option value="高中">高中</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label for="politics">政治面貌</label>
+        <select id="politics">
+          <option value="">请选择</option>
+          <option value="中共党员">中共党员</option>
+          <option value="共青团员">共青团员</option>
+          <option value="群众">群众</option>
+        </select>
+      </div>
+      <div class="form-item">
+        <label for="grad">毕业时间</label>
+        <input id="grad" type="month" />
+      </div>
+      <div class="form-item">
+        <label for="intern-company">实习公司</label>
+        <input id="intern-company" type="text" placeholder="请输入实习单位" />
+      </div>
+      <div class="form-item">
+        <label for="intern-role">实习岗位</label>
+        <input id="intern-role" type="text" placeholder="请输入实习职位" />
+      </div>
+      <div class="form-item">
+        <label for="intern-desc">实习内容</label>
+        <textarea id="intern-desc" rows="4" placeholder="请描述实习工作内容"></textarea>
+      </div>
+      <div class="form-item">
+        <label for="oa1">请谈谈你的职业规划</label>
+        <textarea id="oa1" rows="5" placeholder="不少于 200 字"></textarea>
+      </div>
+      <div class="form-item">
+        <label for="code">验证码</label>
+        <input id="code" type="text" placeholder="请输入右侧验证码" style="width: 160px" />
+      </div>
+      <div class="form-item">
+        <label for="attach">上传简历附件</label>
+        <input id="attach" type="file" />
+      </div>
+      <div class="form-item">
+        <label class="check"><input type="checkbox" id="agree" />我已确认以上信息真实有效</label>
+      </div>
+      <button class="btn" type="button" onclick="alert('提交成功(演示)')">提交申请</button>
+      <div class="footer">大易测试页 · 职简插件联调用</div>
+    </form>
+  </div>
+</body>
+</html>

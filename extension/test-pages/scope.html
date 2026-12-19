@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>选区填写测试页</title>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #fafafa; margin: 0; padding: 24px; }
+    .page { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 20px; }
+    .box { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; }
+    .box h2 { font-size: 14px; margin: 0 0 12px; color: #333; }
+    .form-item { display: grid; grid-template-columns: 96px 1fr; align-items: center; margin-bottom: 10px; }
+    .form-item label { font-size: 13px; color: #555; }
+    .form-item input { padding: 7px 9px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>选区填写测试页</h1>
+    <div class="sub">只在下方「联系方式」框选,基本信息不应被填写</div>
+    <form>
+      <div class="box" id="box1">
+        <h2>基本信息</h2>
+        <div class="form-item"><label for="sc-name">姓名</label><input id="sc-name" /></div>
+        <div class="form-item"><label for="sc-phone">手机号码</label><input id="sc-phone" /></div>
+        <div class="form-item"><label for="sc-gender">性别</label><input id="sc-gender" /></div>
+      </div>
+      <div class="box" id="box2">
+        <h2>联系方式</h2>
+        <div class="form-item"><label for="sc-mail">电子邮箱</label><input id="sc-mail" /></div>
+        <div class="form-item"><label for="sc-school">毕业院校</label><input id="sc-school" /></div>
+        <div class="form-item"><label for="sc-major">所学专业</label><input id="sc-major" /></div>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

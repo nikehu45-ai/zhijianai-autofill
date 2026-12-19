@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>级联联动测试</title>
+<style>
+  body { margin: 0; background: #f5f6f8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .form { max-width: 640px; margin: 48px auto; background: #fff; padding: 32px; border-radius: 8px; }
+  .form h2 { margin: 0 0 24px; font-size: 18px; color: #303133; }
+  .el-form-item, .ant-form-item { margin-bottom: 28px; }
+  .el-form-item__label, .ant-form-item-label { display: block; margin-bottom: 8px; font-size: 14px; color: #606266; }
+  .el-cascader, .ant-cascader { display: inline-block; position: relative; }
+  .el-cascader .el-input__inner, .ant-cascader input {
+    width: 300px; height: 36px; padding: 0 12px; border: 1px solid #dcdfe6;
+    border-radius: 4px; font-size: 14px; box-sizing: border-box; background: #fff; color: #303133;
+  }
+  .el-cascader__dropdown, .ant-cascader-dropdown {
+    position: absolute; top: 42px; left: 0; background: #fff; border: 1px solid #e4e7ed;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12); z-index: 2000; padding: 6px 0; display: none;
+    border-radius: 4px;
+  }
+  .el-cascader__dropdown.open, .ant-cascader-dropdown.open { display: flex; }
+  .el-cascader-menus, .ant-cascader-menus { display: flex; }
+  .el-cascader-menu, .ant-cascader-menu {
+    list-style: none; margin: 0; padding: 0; min-width: 150px; max-height: 220px; overflow: auto;
+    border-right: 1px solid #f0f2f5;
+  }
+  .el-cascader-menu:last-child, .ant-cascader-menu:last-child { border-right: 0; }
+  .el-cascader-node, .ant-cascader-menu-item { padding: 8px 16px; cursor: pointer; font-size: 14px; color: #303133; }
+  .el-cascader-node:hover, .ant-cascader-menu-item:hover,
+  .el-cascader-node.active, .ant-cascader-menu-item.active { background: #f5f7fa; color: #409eff; }
+</style>
+</head>
+<body>
+<div class="form">
+  <h2>级联 / 联动填充测试</h2>
+
+  <!-- Element UI 风格级联:生源地 -->
+  <div class="el-form-item">
+    <label class="el-form-item__label">生源地</label>
+    <div class="el-form-item__content">
+      <div class="el-cascader">
+        <div class="el-input"><input class="el-input__inner" readonly placeholder="请选择"></div>
+        <div class="el-cascader__dropdown">
+          <div class="el-cascader-menus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ant Design 风格级联:户口所在地 -->
+  <div class="ant-form-item">
+    <label class="ant-form-item-label">户口所在地</label>
+    <div class="ant-form-item-control">
+      <div class="ant-cascader">
+        <input class="ant-input" readonly placeholder="请选择">
+        <div class="ant-cascader-dropdown">
+          <div class="ant-cascader-menus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 原生 select 联动:现居住地(4 级:省/市/区/街道) -->
+  <div class="el-form-item">
+    <label class="el-form-item__label">现居住地</label>
+    <div class="el-form-item__content" style="display:flex;gap:8px;">
+      <select><option value="">请选择</option><option>浙江省</option><option>江苏省</option></select>
+      <select><option value="">请选择</option><option>杭州市</option><option>宁波市</option></select>
+      <select><option value="">请选择</option><option>西湖区</option><option>拱墅区</option></select>
+      <select><option value="">请选择</option><option>三墩镇</option><option>北山街道</option></select>
+    </div>
+  </div>
+
+  <!-- 原生 select 联动:籍贯(2 级:省/市) -->
+  <div class="el-form-item">
+    <label class="el-form-item__label">籍贯</label>
+    <div class="el-form-item__content" style="display:flex;gap:8px;">
+      <select><option value="">请选择</option><option>浙江省</option><option>江苏省</option></select>
+      <select><option value="">请选择</option><option>杭州市</option><option>宁波市</option></select>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 两级级联 mock:省 → 市(直辖市第二级即区)。点触发器展开第一列,点省渲染第二列,点叶子回填 input 并收起。
+  const TREE = {
+    "浙江省": ["杭州市", "宁波市", "温州市"],
+    "江苏省": ["南京市", "苏州市", "无锡市"],
+    "北京市": ["东城区", "海淀区", "西城区"],
+  };
+
+  function mountCascader(root) {
+    const isEl = root.classList.contains("el-cascader");
+    const input = root.querySelector("input");
+    const dd = root.querySelector(".el-cascader__dropdown, .ant-cascader-dropdown");
+    const menus = root.querySelector(".el-cascader-menus, .ant-cascader-menus");
+    const itemCls = isEl ? "el-cascader-node" : "ant-cascader-menu-item";
+    const menuCls = isEl ? "el-cascader-menu" : "ant-cascader-menu";
+    const path = [];
+
+    function render(col) {
+      while (menus.children.length > col) menus.removeChild(menus.lastChild);
+      const items = col === 0 ? Object.keys(TREE) : (TREE[path[0]] || []);
+      const ul = document.createElement("ul");
+      ul.className = menuCls;
+      items.forEach(function (name) {
+        const li = document.createElement("li");
+        li.className = itemCls;
+        li.textContent = name;
+        li.addEventListener("click", function (e) {
+          e.stopPropagation();
+          path[col] = name;
+          path.length = col + 1;
+          ul.querySelectorAll("." + itemCls).forEach(function (x) { x.classList.remove("active"); });
+          li.classList.add("active");
+          if (col === 0) {
+            render(1);
+          } else {
+            input.value = path.join(" / ");
+            dd.classList.remove("open");
+          }
+        });
+        ul.appendChild(li);
+      });
+      menus.appendChild(ul);
+    }
+
+    input.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains("open");
+      if (willOpen) { menus.innerHTML = ""; path.length = 0; render(0); }
+      dd.classList.toggle("open", willOpen);
+    });
+  }
+
+  document.querySelectorAll(".el-cascader, .ant-cascader").forEach(mountCascader);
+
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".el-cascader__dropdown, .ant-cascader-dropdown").forEach(function (d) {
+      d.classList.remove("open");
+    });
+  });
+</script>
+</body>
+</html>

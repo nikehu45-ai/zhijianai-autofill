@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>写入回滚(受控输入)测试页</title>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #fafafa; margin: 0; padding: 24px; }
+    .page { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 20px; }
+    .box { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 18px 20px; }
+    .form-item { display: grid; grid-template-columns: 110px 1fr; align-items: center; margin-bottom: 10px; }
+    .form-item label { font-size: 13px; color: #555; }
+    .form-item input { padding: 7px 9px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>写入回滚(受控输入)测试页</h1>
+    <div class="sub">「锁定手机号」模拟受控组件回滚写入,应出现在「填写失败」区并带重试按钮</div>
+    <form>
+      <div class="box">
+        <div class="form-item"><label for="st-name">姓名</label><input id="st-name" /></div>
+        <div class="form-item"><label for="st-school">毕业院校</label><input id="st-school" /></div>
+        <div class="form-item"><label for="st-major">所学专业</label><input id="st-major" /></div>
+        <div class="form-item"><label for="st-mail">电子邮箱</label><input id="st-mail" /></div>
+        <div class="form-item"><label for="st-stubborn">手机号码</label><input id="st-stubborn" /></div>
+      </div>
+    </form>
+  </div>
+  <script>
+    // 受控组件回滚:任何写入都被立即清空
+    document.getElementById("st-stubborn").addEventListener("input", (e) => {
+      e.target.value = "";
+    });
+  </script>
+</body>
+</html>

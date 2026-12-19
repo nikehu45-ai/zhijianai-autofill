@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>职简 · 网申自动填写</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <span class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13.2 2.5 5.6 13.2h4.4l-1.2 8.3 7.6-10.7h-4.4l1.2-8.3z" />
+      </svg>
+    </span>
+    <div class="brand">
+      <b>职简 · 智能填表</b>
+      <small>把简历一键写进网申表单</small>
+    </div>
+    <span id="version"></span>
+  </header>
+
+  <section id="logged-out">
+    <p class="tip">登录后自动同步简历,网页右下角会出现填充按钮。</p>
+    <label>邮箱
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="username" />
+    </label>
+    <label>密码
+      <input id="password" type="password" placeholder="••••••" autocomplete="current-password" />
+    </label>
+    <button id="loginBtn" class="primary">登录并同步简历</button>
+    <div id="error" class="error" hidden></div>
+    <p class="go-site">还没有简历?<a id="goSiteLink" href="#">去网站创建简历 →</a></p>
+  </section>
+
+  <section id="logged-in" hidden>
+    <div id="main">
+      <div class="profile">
+        <span class="avatar" id="avatar">简</span>
+        <div class="profile-text">
+          <b id="s-name">–</b>
+          <small id="s-school">–</small>
+          <small id="userEmail" class="email"></small>
+        </div>
+        <button id="logoutBtn" class="link" title="退出登录">退出</button>
+      </div>
+
+      <div class="switches">
+        <label class="switch">
+          <input type="checkbox" id="fillEnabled" checked />
+          <span><b>启用自动填表</b><small>网页右下角显示填充按钮</small></span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="fillOnlyEmpty" checked />
+          <span><b>仅填充空白位置</b><small>不覆盖页面已有内容</small></span>
+        </label>
+      </div>
+
+      <button id="fillPageBtn" class="primary action">填充当前页面</button>
+      <div class="actions">
+        <button id="switchResumeBtn">换简历</button>
+        <button id="syncBtn">同步简历</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div id="resumePane" hidden>
+      <button id="resumeBack" class="back">‹ 返回</button>
+      <p class="pane-title">选择用于填充的简历</p>
+      <div id="resumeList" class="resume-list"></div>
+    </div>
+  </section>
+
+  <script src="../lib/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>网申补充信息测试页(extra)</title>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #fafafa; margin: 0; padding: 24px; }
+    .page { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 20px; }
+    .box { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .box h2 { font-size: 14px; margin: 0 0 14px; color: #333; }
+    .row { display: grid; grid-template-columns: 120px 1fr; align-items: center; margin-bottom: 12px; }
+    .row label { font-size: 14px; color: #555; }
+    .row input, .row textarea, .row select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: inherit; }
+    .row .radios { display: flex; gap: 16px; align-items: center; }
+    .row .radios label { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+    .footer { text-align: center; color: #ccc; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>网申补充信息测试页</h1>
+    <div class="sub">验证 extra 字段填充(证件/紧急联系人/家庭/英语/获奖/个人信息/导师与教育补充);验证码与推荐人为干扰项</div>
+    <div class="box">
+      <h2>证件与紧急联系人</h2>
+      <form>
+        <div class="row"><label for="idcard">身份证号</label><input id="idcard" placeholder="请输入身份证号" /></div>
+        <div class="row"><label for="passport">护照号</label><input id="passport" placeholder="请输入护照号码" /></div>
+        <div class="row"><label for="ec-name">紧急联系人姓名</label><input id="ec-name" placeholder="请输入紧急联系人姓名" /></div>
+        <div class="row"><label for="ec-phone">紧急联系人电话</label><input id="ec-phone" placeholder="请输入紧急联系人电话" /></div>
+        <div class="row"><label for="ec-relation">与本人关系</label><input id="ec-relation" placeholder="如:父亲/母亲" /></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>家庭成员</h2>
+      <form>
+        <div class="row"><label for="father-name">父亲姓名</label><input id="father-name" placeholder="请输入父亲姓名" /></div>
+        <div class="row"><label for="father-employer">父亲工作单位</label><input id="father-employer" placeholder="请输入父亲工作单位" /></div>
+        <div class="row"><label for="mother-name">母亲姓名</label><input id="mother-name" placeholder="请输入母亲姓名" /></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>英语与获奖</h2>
+      <form>
+        <div class="row"><label for="cet4">四级成绩</label><input id="cet4" placeholder="请输入四级成绩" /></div>
+        <div class="row"><label for="ielts">雅思成绩</label><input id="ielts" placeholder="请输入雅思成绩" /></div>
+        <div class="row"><label for="awards">获奖情况</label><textarea id="awards" rows="2" placeholder="请填写获奖情况"></textarea></div>
+        <div class="row"><label for="certs">证书</label><textarea id="certs" rows="2" placeholder="请填写所获证书"></textarea></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>个人信息</h2>
+      <form>
+        <div class="row"><label for="height">身高</label><input id="height" placeholder="如:175cm" /></div>
+        <div class="row"><label for="marital">婚姻状况</label>
+          <select id="marital">
+            <option value="">请选择</option>
+            <option>未婚</option><option>已婚</option><option>离异</option>
+          </select>
+        </div>
+        <div class="row"><label for="hukou">户口所在地</label><input id="hukou" placeholder="请输入户口所在地" /></div>
+        <div class="row"><label for="residence">现居住地</label><input id="residence" placeholder="请输入现居住地" /></div>
+        <div class="row"><label for="city">期望城市</label><input id="city" placeholder="请输入期望工作城市" /></div>
+        <div class="row"><label>是否接受调剂</label>
+          <span class="radios">
+            <label><input type="radio" name="relocate" value="是" />是</label>
+            <label><input type="radio" name="relocate" value="否" />否</label>
+          </span>
+        </div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>导师与教育补充</h2>
+      <form>
+        <div class="row"><label for="advisor">导师</label><input id="advisor" placeholder="请输入导师姓名" /></div>
+        <div class="row"><label for="country">国家</label><input id="country" placeholder="请输入国家" /></div>
+        <div class="row"><label for="region">地区</label><input id="region" placeholder="请输入所在地区" /></div>
+        <div class="row"><label for="home-address">家庭地址</label><input id="home-address" placeholder="请输入家庭地址" /></div>
+        <div class="row"><label for="home-city">家庭所在城市</label><input id="home-city" placeholder="请输入家庭所在城市" /></div>
+        <div class="row"><label for="dept">院系</label><input id="dept" placeholder="请输入所在院系" /></div>
+        <div class="row"><label for="lab">实验室</label><input id="lab" placeholder="请输入所在实验室" /></div>
+        <div class="row"><label for="research">研究方向</label><input id="research" placeholder="请输入研究方向" /></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>项目经历</h2>
+      <form>
+        <div class="row"><label for="proj-name">项目名称</label><input id="proj-name" placeholder="请输入项目名称" /></div>
+        <div class="row"><label for="proj-desc">项目描述</label><textarea id="proj-desc" rows="3" placeholder="请描述项目内容"></textarea></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>新增字段(民族/学习形式/实习地点/学生干部/证书类别/语种熟练)</h2>
+      <form>
+        <div class="row"><label for="ethnicity">民族</label><input id="ethnicity" placeholder="请输入民族" /></div>
+        <div class="row"><label for="study-form">学习形式</label><input id="study-form" placeholder="请输入学习形式" /></div>
+        <div class="row"><label for="intern-location">实习地点</label><input id="intern-location" placeholder="请输入实习地点" /></div>
+        <div class="row"><label for="leader-role">学生干部职务</label><input id="leader-role" placeholder="请输入学生干部职务" /></div>
+        <div class="row"><label for="leader-desc">学生干部经历</label><textarea id="leader-desc" rows="2" placeholder="请描述学生干部经历"></textarea></div>
+        <div class="row"><label for="cert-category">资质证书类别</label><input id="cert-category" placeholder="请选择证书类别" /></div>
+        <div class="row"><label for="lang-proficiency">语种熟练程度</label><input id="lang-proficiency" placeholder="请选择语种熟练程度" /></div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>干扰项</h2>
+      <form>
+        <div class="row"><label for="captcha">验证码</label><input id="captcha" placeholder="请输入验证码" /></div>
+        <div class="row"><label for="referrer">推荐人姓名</label><input id="referrer" placeholder="他人信息,不应自动填" /></div>
+      </form>
+    </div>
+    <div class="footer">网申补充信息测试页 · 职简插件联调用</div>
+  </div>
+</body>
+</html>

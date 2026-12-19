@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>通用表单测试页(含 iframe)</title>
+  <style>
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #fafafa; margin: 0; padding: 24px; }
+    .page { max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    .sub { color: #999; font-size: 13px; margin-bottom: 20px; }
+    .box { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .box h2 { font-size: 14px; margin: 0 0 14px; color: #333; }
+    .row { display: grid; grid-template-columns: 100px 1fr; align-items: center; margin-bottom: 12px; }
+    .row label { font-size: 14px; color: #555; }
+    .row input, .row textarea, .row select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: inherit; }
+    iframe { width: 100%; height: 320px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; }
+    .footer { text-align: center; color: #ccc; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>通用表单测试页</h1>
+    <div class="sub">主页面 ≥5 个带 label 字段触发通用检测;下方两个 iframe 验证 all_frames 注入</div>
+    <div class="box">
+      <h2>基本信息</h2>
+      <form>
+        <div class="row"><label for="g-name">姓名</label><input id="g-name" placeholder="请输入姓名" /></div>
+        <div class="row"><label for="g-phone">手机号</label><input id="g-phone" placeholder="请输入手机号" /></div>
+        <div class="row"><label for="g-mail">邮箱</label><input id="g-mail" placeholder="请输入邮箱" /></div>
+        <div class="row"><label for="g-school">学校</label><input id="g-school" placeholder="请输入学校" /></div>
+        <div class="row"><label for="g-major">专业</label><input id="g-major" placeholder="请输入专业" /></div>
+        <div class="row"><label for="g-major-cat">学科门类</label><input id="g-major-cat" placeholder="请选择学科门类(如:工学)" /></div>
+        <div class="row"><label for="g-degree">学历</label>
+          <select id="g-degree">
+            <option value="">请选择</option>
+            <option>博士</option><option>硕士</option><option>本科</option><option>大专</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="box">
+      <h2>iframe(普通 src)</h2>
+      <iframe src="generic-iframe.html"></iframe>
+    </div>
+    <div class="box">
+      <h2>iframe(srcdoc,验证 match_about_blank)</h2>
+      <iframe id="srcdoc-frame"></iframe>
+    </div>
+    <div class="footer">通用测试页 · 职简插件联调用</div>
+  </div>
+  <script>
+    const srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+      body { font-family: "PingFang SC", sans-serif; padding: 16px; }
+      .row { display: grid; grid-template-columns: 90px 1fr; margin-bottom: 10px; align-items: center; }
+      input, select { padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; }
+    </style></head><body>
+      <form>
+        <div class="row"><label>姓名</label><input placeholder="请输入姓名" /></div>
+        <div class="row"><label>手机号</label><input placeholder="请输入手机号" /></div>
+        <div class="row"><label>邮箱</label><input placeholder="请输入邮箱" /></div>
+        <div class="row"><label>学校</label><input placeholder="请输入学校" /></div>
+        <div class="row"><label>学历</label><select><option value="">请选择</option><option>博士</option><option>硕士</option><option>本科</option><option>大专</option></select></div>
+      </form>
+    </body></html>`;
+    document.getElementById("srcdoc-frame").srcdoc = srcdoc;
+  </script>
+</body>
+</html>

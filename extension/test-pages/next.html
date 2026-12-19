@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Next Design 下拉测试(阿里巴巴)</title>
+<style>
+  body { margin: 0; background: #f5f6f8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .form { max-width: 720px; margin: 48px auto; background: #fff; padding: 32px; border-radius: 8px; }
+  .form h2 { margin: 0 0 24px; font-size: 18px; color: #303133; }
+  .next-form-item { margin-bottom: 28px; }
+  .next-form-item-label { display: block; margin-bottom: 8px; font-size: 14px; color: #606266; }
+  /* Fusion Next Select 触发器 */
+  .next-select { position: relative; display: inline-block; }
+  .next-select-inner { display: inline-flex; align-items: center; min-width: 280px; height: 36px; border: 1px solid #c4c6cf; border-radius: 4px; background: #fff; cursor: pointer; }
+  .next-select-values { flex: 1; padding: 0 12px; line-height: 34px; }
+  .next-select-trigger-search { display: flex; align-items: center; }
+  .next-select-trigger-search input { flex: 1; border: 0; outline: none; height: 34px; font-size: 14px; color: #303133; background: transparent; padding: 0; min-width: 0; }
+  .next-select-trigger-search .zj-display { color: #999; }
+  .next-select-arrow { padding: 0 10px; color: #999; }
+  /* 下拉面板 */
+  .next-select-menu { position: absolute; top: 40px; left: 0; min-width: 280px; background: #fff; border: 1px solid #e4e7ed; box-shadow: 0 2px 12px rgba(0,0,0,.12); z-index: 2000; padding: 6px 0; margin: 0; list-style: none; display: none; border-radius: 4px; max-height: 260px; overflow: auto; }
+  .next-select-menu.open { display: block; }
+  .next-menu-item { padding: 8px 16px; cursor: pointer; font-size: 14px; color: #303133; }
+  .next-menu-item:hover { background: #f5f7fa; }
+  /* 文本输入 */
+  .next-form-item input[type=text], .next-form-item textarea { width: 100%; box-sizing: border-box; min-height: 36px; padding: 8px 12px; border: 1px solid #c4c6cf; border-radius: 4px; font-size: 14px; }
+  .next-form-item textarea { min-height: 80px; }
+</style>
+</head>
+<body>
+<form class="form">
+  <h2>Fusion Next Design 下拉填充测试</h2>
+
+  <!-- 国家/地区:no-search 单选 -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="nationality">国家/地区</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-no-search" data-meta="Field" data-opts="中国大陆|中国香港|中国澳门|中国台湾|外籍">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="nationality" role="combobox" readonly placeholder="请选择">
+              <span class="zj-display" aria-hidden="true">请选择</span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 学历:no-search 单选(简历值「大学本科」需匹配选项「本科」) -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="tfitem_1.topDegree">学历</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-no-search" data-meta="Field" data-opts="本科|硕士|博士|博士后|其他|大专|中专|高中">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="tfitem_1.topDegree" role="combobox" readonly placeholder="请选择">
+              <span class="zj-display" aria-hidden="true">请选择</span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 语言能力:no-search 单选 -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="tfitem_2.language">语言能力</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-no-search" data-meta="Field" data-opts="英语|德语|法语|普通话|韩语|日语">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="tfitem_2.language" role="combobox" readonly placeholder="请选择">
+              <span class="zj-display" aria-hidden="true">请选择</span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 家庭所在城市:has-search 远程搜索(真实接口按「杭州」存、返回「中国-浙江-杭州」;完整「杭州市」返回空) -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="familyCity">家庭所在城市</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-has-search" data-meta="Field" data-opts="中国-浙江-杭州|中国-浙江-宁波|中国-浙江-温州|中国-上海-上海|中国-北京-北京">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="familyCity" role="combobox" placeholder="请输入">
+              <span class="zj-display" aria-hidden="true"></span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 学校所在城市:has-search 远程搜索 -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="schoolCity">学校所在城市</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-has-search" data-meta="Field" data-opts="中国-浙江-杭州|中国-浙江-宁波|中国-浙江-温州|中国-上海-上海|中国-北京-北京">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="schoolCity" role="combobox" placeholder="请输入">
+              <span class="zj-display" aria-hidden="true"></span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 手机:裸「手机」label 应命中 basic.phone(而非「紧急联系人手机」第 2 条) -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="phone">手机</label></div>
+    <div class="next-form-item-control"><input id="phone" type="text" placeholder="请输入"></div>
+  </div>
+
+  <!-- 招聘信息来源:简历值「校园招聘」不在选项里,应选最接近的「学校招聘会」并标记复核 -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="recruitmentSource">招聘信息来源</label></div>
+    <div class="next-form-item-control">
+      <span class="next-select next-select-trigger next-select-single next-no-search" data-meta="Field" data-opts="学校招聘会|社会招聘|内部推荐|官网投递">
+        <span class="next-input next-select-inner">
+          <span class="next-select-values next-input-text-field">
+            <span class="next-select-trigger-search">
+              <input id="recruitmentSource" role="combobox" readonly placeholder="请选择">
+              <span class="zj-display" aria-hidden="true">请选择</span>
+            </span>
+          </span>
+        </span>
+        <span class="next-select-arrow">▾</span>
+      </span>
+      <ul role="listbox" class="next-select-menu"></ul>
+    </div>
+  </div>
+
+  <!-- 实习经历:文本输入 -->
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="tfitem_3.name">公司或组织名称</label></div>
+    <div class="next-form-item-control"><input id="tfitem_3.name" type="text" placeholder="请输入"></div>
+  </div>
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="tfitem_3.responsibility">职位或职责</label></div>
+    <div class="next-form-item-control"><input id="tfitem_3.responsibility" type="text" placeholder="请输入"></div>
+  </div>
+  <div class="next-form-item">
+    <div class="next-form-item-label"><label for="tfitem_3.description">工作描述</label></div>
+    <div class="next-form-item-control"><textarea id="tfitem_3.description" placeholder="请输入"></textarea></div>
+  </div>
+</form>
+
+<script>
+  // Fusion Next Select mock:点触发器展开下拉,点选项提交选择。
+  // no-search:提交后值写入 .zj-display(input 保持空);has-search:提交后值写入 input。
+  function mountNextSelect(trigger) {
+    const input = trigger.querySelector("input");
+    const menu = trigger.parentElement.querySelector(".next-select-menu");
+    const display = trigger.querySelector(".zj-display");
+    const noSearch = trigger.classList.contains("next-no-search");
+    const allOpts = (trigger.getAttribute("data-opts") || "").split("|").filter(Boolean);
+
+    function commit(t) {
+      trigger.setAttribute("data-value", t);
+      if (noSearch) { display.textContent = t; input.value = ""; }
+      else { input.value = t; display.textContent = ""; }
+      menu.classList.remove("open");
+    }
+
+    function render(keyword) {
+      menu.innerHTML = "";
+      const kw = (keyword || "").trim();
+      // no-search 打开即显示全部;has-search 模拟远程搜索:空关键词不出选项,键入后才异步出结果
+      const list = noSearch ? allOpts : (kw ? allOpts.filter(function (t) { return t.indexOf(kw) >= 0; }) : []);
+      list.forEach(function (t) {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.className = "next-menu-item next-select-menu-item";
+        li.setAttribute("title", t);
+        const span = document.createElement("span");
+        span.className = "next-menu-item-text";
+        span.textContent = t;
+        li.appendChild(span);
+        li.addEventListener("click", function (e) { e.stopPropagation(); commit(t); });
+        menu.appendChild(li);
+      });
+    }
+
+    function open() {
+      render(noSearch ? "" : input.value);
+      if (noSearch || input.value.trim()) menu.classList.add("open");
+    }
+
+    input.addEventListener("mousedown", function (e) { e.stopPropagation(); open(); });
+    input.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+    if (!noSearch) {
+      input.addEventListener("input", function () { render(input.value); if (input.value.trim()) menu.classList.add("open"); });
+    }
+    render("");
+  }
+
+  document.querySelectorAll(".next-select").forEach(mountNextSelect);
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".next-select-menu").forEach(function (m) { m.classList.remove("open"); });
+  });
+</script>
+</body>
+</html>

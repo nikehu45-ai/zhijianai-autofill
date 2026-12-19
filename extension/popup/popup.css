@@ -1,0 +1,103 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 324px;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #1c2430;
+  background: #fffdfa;
+  border-radius: 14px;
+  overflow: hidden;
+}
+header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; background: linear-gradient(135deg, #ff9a4d, #f2622a); color: #fff;
+}
+.logo {
+  width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+}
+.logo svg { width: 17px; height: 17px; fill: #f2622a; }
+.brand { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand b { font-size: 14px; color: #fff; }
+.brand small { font-size: 11px; color: rgba(255, 255, 255, .85); }
+header #version { margin-left: auto; font-size: 10.5px; color: rgba(255, 255, 255, .8); }
+section { padding: 14px 16px 16px; }
+.tip { font-size: 12px; color: #64748b; line-height: 1.6; margin-bottom: 12px; }
+label { display: block; margin-bottom: 10px; font-size: 12px; color: #475569; }
+input[type="text"], input[type="email"], input[type="password"] {
+  display: block; width: 100%; margin-top: 5px; padding: 9px 11px;
+  border: 1px solid #e6dccf; border-radius: 9px; font-size: 13px; background: #fff;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+input:focus { outline: none; border-color: #f2622a; box-shadow: 0 0 0 3px rgba(242, 98, 42, .14); }
+button {
+  width: 100%; padding: 9px 0; border: 1px solid #e6dccf; border-radius: 9px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  background: #fffaf5; color: #475569;
+  transition: filter .12s ease, border-color .12s ease;
+}
+button.primary {
+  background: linear-gradient(135deg, #ff9a4d, #f2622a); color: #fff; border: none;
+  box-shadow: 0 4px 14px rgba(242, 98, 42, .28);
+}
+button.action { padding: 11px 0; font-size: 14px; margin-bottom: 8px; }
+button:hover { filter: brightness(1.04); }
+button:disabled { opacity: .6; cursor: default; box-shadow: none; }
+button.link {
+  width: auto; padding: 2px 6px; background: none; border: none; color: #94a3b8;
+  font-size: 12px; font-weight: 400; text-decoration: none;
+}
+button.link:hover { color: #f2622a; }
+.error { margin-top: 10px; padding: 8px 10px; border-radius: 9px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 12px; }
+.status { margin-top: 10px; font-size: 12px; color: #15803d; }
+.status.err { color: #b91c1c; }
+
+/* 已登录:资料卡 + 概览 */
+.profile {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff6ee; border: 1px solid #ffe3cd; border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.avatar {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  background: linear-gradient(135deg, #ff9a4d, #f2622a); color: #fff;
+  font-family: Georgia, "Songti SC", serif; font-size: 17px; font-weight: 700;
+  display: grid; place-items: center;
+}
+.profile-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.profile-text b { font-size: 14px; color: #1c2430; }
+.profile-text small { font-size: 11.5px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-text .email { font-size: 10.5px; color: #94a3b8; }
+/* 换简历面板 */
+.back {
+  width: auto; padding: 2px 6px; background: none; border: none; color: #64748b;
+  font-size: 12.5px; font-weight: 500; margin-bottom: 4px;
+}
+.back:hover { color: #f2622a; }
+.pane-title { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+.resume-list { display: flex; flex-direction: column; gap: 8px; }
+.resume-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px;
+  border: 1px solid #f0e7da; border-radius: 10px; background: #fff; cursor: pointer;
+  font-size: 13px; text-align: left;
+}
+.resume-item:hover { border-color: #f2622a; }
+.ri-name { flex: 1; font-weight: 600; color: #1c2430; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ri-tag { font-size: 10.5px; border-radius: 999px; padding: 1px 7px; background: #e6f4ec; color: #15803d; }
+.hint { font-size: 12px; color: #94a3b8; padding: 6px 0; }
+
+/* 开关组 */
+.switches { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.switch {
+  display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 9px 10px;
+  background: #fffaf5; border: 1px solid #f0e7da; border-radius: 10px; cursor: pointer;
+}
+.switch input { width: auto; margin-top: 2px; accent-color: #f2622a; }
+.switch span { display: flex; flex-direction: column; gap: 1px; }
+.switch b { font-size: 12.5px; color: #1c2430; font-weight: 600; }
+.switch small { font-size: 11px; color: #94a3b8; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.go-site { font-size: 12px; color: #64748b; margin-top: 6px; }
+.go-site a { color: #f2622a; text-decoration: none; cursor: pointer; }
+.go-site a:hover { text-decoration: underline; }
