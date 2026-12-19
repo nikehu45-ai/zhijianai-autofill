@@ -11,7 +11,7 @@
 | [GitHub Releases](https://github.com/nikehu45-ai/zhijianai-autofill/releases) | 下载带版本号的插件安装包 |
 | [下载 GitHub 源码 ZIP](https://github.com/nikehu45-ai/zhijianai-autofill/archive/refs/heads/main.zip) | 从本仓库获取源码，解压后加载 `extension/` |
 | [登录](https://zhijianai.site/login) · [注册](https://zhijianai.site/register) · [简历工作台](https://zhijianai.site/extension#resume) | 创建简历、加载示例简历和同步资料 |
-| [观看网申填表示例视频](https://achenai.com/videos/zjian-demo.mp4) · [阿晨的产品页](https://achenai.com/work/) | 查看从筛岗位到填写表单的演示 |
+| [观看真实校招表单演示](https://achenai.com/videos/zjian-demo.mp4?v=20261219-live) · [阿晨的产品页](https://achenai.com/work/) | 查看阿里巴巴和新东方的网申填写实录 |
 
 ## 今日校招怎么用
 
@@ -26,16 +26,19 @@
 1. 下载并解压 [GitHub 源码 ZIP](https://github.com/nikehu45-ai/zhijianai-autofill/archive/refs/heads/main.zip)。在 Chrome 打开 `chrome://extensions/`，或在 Edge 打开 `edge://extensions/`。
 2. 开启「开发者模式」，选择「加载已解压的扩展程序」，选中解压后包含 `manifest.json` 的 `extension/` 目录。
 3. 登录 [职简 AI](https://zhijianai.site/login)，在[简历工作台](https://zhijianai.site/extension#resume)准备资料，再从浏览器工具栏打开扩展并同步简历。可以加载示例简历体验填表，目前官网对使用自有简历填表有 Pro 会员要求。
-4. 在申请表单点右下角「简」。选择「仅填充空白」保留已有内容，「一键填写」允许覆盖，或用「选区填写」按段补填。
+4. 在申请表单点右下角「职简闪填」。选择「仅填充空白」保留已有内容，或用「一键填写」覆盖扩展识别到的字段。
 5. 按结果面板复核已填、跳过、失败和待复核字段，补齐附件、验证码和需要手动填写的项目。检查条款勾选和辅助生成的开放题答案，再由本人提交。
 
-## 填表效果
+## 真实校招表单实录
 
-扩展会识别常见标签和表单控件，并在写入后回读校验。仓库包含北森、大易、Moka、通用表单和 iframe 的模拟页面，可用于验证字段映射。真实招聘页面会随企业和平台更新，填写结果以当前页面为准。
+视频用两家国内企业的实际招聘表单展示打开插件、填入简历字段和查看回读结果。录屏里的账号信息已做脱敏处理。
 
-![示例简历成功填充姓名、学校等七个字段，右侧面板显示已填、跳过和失败数量](docs/autofill-result.webp)
+- [阿里巴巴校园招聘](https://campus-talent.alibaba.com/campus/index)的简历填写页，演示「一键填写」，本次录屏的结果面板显示已填 32 项。
+- [新东方江苏省域 2027 届校招报名表](https://jsj.top/f/Oq7nfc)，演示「仅填充空白」。示例简历填入姓名、性别、手机号码和邮箱，面板显示 4 项已填、9 项跳过、0 项失败。
 
-[观看短视频演示](https://achenai.com/videos/zjian-demo.mp4)
+[![在阿里巴巴校招表单上打开职简并查看填写结果，点击播放两家企业的实录](docs/live-campus-autofill.webp)](https://achenai.com/videos/zjian-demo.mp4?v=20261219-live)
+
+真实招聘页面会更新，填完后请逐项复核。仓库也提供北森、大易、Moka、通用表单和 iframe 的模拟页面，方便本地验证字段映射。
 
 ## 本地开发与数据
 
@@ -51,4 +54,4 @@
 
 ## English
 
-**ZhiJian AI Autofill** is a Manifest V3 extension for Chrome and Edge. It helps new graduates reuse resume data when filling campus recruitment and graduate job application forms. Browse [today’s campus openings](https://zhijianai.site/), follow the employer’s application link, fill the form, and review it before submitting. Start with the [installation guide](https://zhijianai.site/extension) or [watch the demo](https://achenai.com/videos/zjian-demo.mp4).
+**ZhiJian AI Autofill** is a Manifest V3 extension for Chrome and Edge. It helps new graduates reuse resume data when filling campus recruitment and graduate job application forms. Browse [today’s campus openings](https://zhijianai.site/), follow the employer’s application link, fill the form, and review it before submitting. Start with the [installation guide](https://zhijianai.site/extension) or [watch the live Alibaba and New Oriental demos](https://achenai.com/videos/zjian-demo.mp4?v=20261219-live).
